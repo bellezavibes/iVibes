@@ -51,8 +51,8 @@ body{font-size:16px;line-height:1.75}
 .contact-card address,.contact-card p{font-style:normal;font-size:15px;line-height:1.85;color:#5f6874;margin:0 0 12px}
 .contact-number{margin:0!important}.contact-number a{font-size:17px;font-weight:700;color:#1a2940;text-decoration:none}
 .second-number{margin-top:18px!important}
-.contact-action{display:inline-block;color:#8c6a32;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid #d7c08c;padding:4px 0}
-.contact-action span{margin-left:6px}.map-button{margin-top:12px}
+.contact-action{display:inline-flex;align-items:center;gap:6px;color:#8c6a32;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid #d7c08c;padding:4px 0}
+.contact-action svg{flex:none}.contact-action span{margin-left:2px}.map-button{margin-top:12px}
 .contact-social{gap:14px;margin:34px 0 0}
 .contact-social a{width:125px;height:90px;font-size:26px}.contact-social a span{font-size:12px}
 footer{font-size:14px}.footer-brand+p{font-size:11px}.footer-brand~small{font-size:12px}
