@@ -8,10 +8,9 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     server: {
       proxy: {
-        "/api/appointments": {
+        "/api": {
           target: env.VITE_API_TARGET,
           changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api\/appointments/, "/api"),
           configure(proxy) {
             proxy.on("proxyReq", (proxyRequest) => {
               if (env.AZURE_FUNCTION_KEY) {

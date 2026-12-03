@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, Camera, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
 
-const API_BASE_URL = "/api/appointments";
-const LIST_PATH = import.meta.env.VITE_LIST_APPOINTMENTS_PATH || "/listAppointments";
+const API_BASE_URL = "/api";
+const LIST_PATH = import.meta.env.VITE_LIST_APPOINTMENTS_PATH || "/listappointments";
 const SUBMIT_PATH = import.meta.env.VITE_SUBMIT_APPOINTMENT_PATH || "/submitappointment";
 
 const services = [
