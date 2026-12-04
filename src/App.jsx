@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, Camera, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
+import { CalendarDays, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
 
 const API_BASE_URL = "/api";
 const LIST_PATH = import.meta.env.VITE_LIST_APPOINTMENTS_PATH || "/listappointments";
@@ -12,6 +12,29 @@ const services = [
   { number: "03", category: "SMOOTH SKIN", title: "Waxing", text: "Enjoy smooth results with waxing services delivered with care and attention to your comfort and skin.", image: "waxing.webp" },
   { number: "04", category: "HAIR", title: "Head Oil Massage", text: "Relax with a nourishing head oil massage that soothes the scalp and leaves your hair feeling cared for.", image: "hotoil.webp" },
 ];
+
+function SocialIcon({ network }) {
+  return (
+    <span className={`social-icon social-icon-${network}`} aria-hidden="true">
+      {network === "facebook" ? (
+        <svg viewBox="0 0 24 24">
+          <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4z" />
+        </svg>
+      ) : network === "instagram" ? (
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" />
+          <circle cx="12" cy="12" r="4.1" />
+          <circle className="social-icon-dot" cx="17.65" cy="6.65" r="1" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2a9.7 9.7 0 0 0-8.3 14.7L2.4 22l5.5-1.4A9.7 9.7 0 1 0 12 2Zm0 17.6a7.9 7.9 0 0 1-4-1.1l-.3-.2-3.2.8.9-3.1-.2-.3A7.8 7.8 0 1 1 12 19.6Zm4.3-5.8c-.2-.1-1.3-.7-1.5-.7s-.4-.1-.5.2-.6.7-.7.8-.3.2-.5.1a6.4 6.4 0 0 1-1.9-1.2 7.1 7.1 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5.2-.4c0-.1 0-.2-.1-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a2.5 2.5 0 0 0-.8 1.8 4.4 4.4 0 0 0 .9 2.3 10.1 10.1 0 0 0 3.9 3.4c.5.2.9.4 1.2.4.5.1 1 .1 1.4 0 .4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.4-.3Z" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
 const pad = (number) => String(number).padStart(2, "0");
 const monthString = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}`;
 
@@ -115,7 +138,7 @@ function App() {
           <button className="menu-toggle" aria-expanded={menuOpen} aria-label="Open navigation" onClick={() => setMenuOpen(!menuOpen)}>☰ <span>MENU</span></button>
           <nav className={menuOpen ? "main-nav open" : "main-nav"}>
             {[['Home','home'],['About Us','about'],['Services','services'],['Book Appointment','booking'],['Contact','contact']].map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
-            <div className="social-nav" aria-label="Social media"><a href={WHATSAPP_URL} aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><MessageCircle size={14} /></a><a href="https://facebook.com/your-page" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">f</a><a href="https://instagram.com/bellezavibes88" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><Camera size={14} /></a></div>
+            <div className="social-nav" aria-label="Social media"><a href={WHATSAPP_URL} aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><SocialIcon network="whatsapp" /></a><a href="https://facebook.com/your-page" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><SocialIcon network="facebook" /></a><a href="https://instagram.com/bellezavibes88" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><SocialIcon network="instagram" /></a></div>
           </nav>
         </div>
       </header>
@@ -130,7 +153,7 @@ function App() {
             <div className="calendar" aria-live="polite"><div className="calendar-grid">{["Su","Mo","Tu","We","Th","Fr","Sa"].map((day) => <span className="weekday" key={day}>{day}</span>)}{Array.from({ length: firstDay }).map((_, index) => <span key={`blank-${index}`} />)}{Array.from({ length: dayCount }, (_, index) => index + 1).map((day) => { const date = `${year}-${pad(mon)}-${pad(day)}`; const slots = availability[date] || []; return <button type="button" className={`day${slots.length ? " available" : ""}${date === chosenDate ? " selected" : ""}`} disabled={!slots.length} aria-label={`${date}${slots.length ? ", available" : ", unavailable"}`} key={date} onClick={() => { setChosenDate(date); setChosenTime(""); }}>{day}</button>; })}</div>{chosenDate && <div className="time-slots">{(availability[chosenDate] || []).map((time) => <button type="button" className={`time-slot${time === chosenTime ? " selected" : ""}`} key={time} onClick={() => setChosenTime(time)}>{time}</button>)}</div>}</div>
             <div className="selected-slot">{chosenDate && chosenTime ? `Selected: ${chosenDate} at ${chosenTime}` : chosenDate ? `Selected date: ${chosenDate}. Now choose a time.` : "Choose an available date, then select a time."}</div><label className="notes-label">Special requests (optional)<textarea name="notes" rows="2" maxLength="1000" placeholder="Let us know if you have any preferences" /></label><label className="consent"><input type="checkbox" required /> I agree that Belleza Vibes may contact me about this appointment.</label><button className="btn btn-gold submit-btn" type="submit" disabled={submitting}>{submitting ? "Submitting..." : "Submit appointment request"} <span>↗</span></button>{formMessage && <p className="form-message" role="status">{formMessage}</p>}</form>
         </section>
-        <section className="contact section" id="contact"><div className="section-kicker">CONNECT WITH US</div><h2>We would love to <em>hear from you.</em></h2><p className="contact-intro">Visit our salon at Midpoint Orchard, call us or send a WhatsApp message to enquire about our beauty services and appointments.</p><div className="contact-grid"><article className="contact-card"><div className="contact-icon"><MapPin /></div><h3>Visit Our Salon</h3><address>220 Orchard Road<br />#01-08 Midpoint Orchard<br />Singapore 238852</address><a className="contact-action" href="https://maps.app.goo.gl/3Ury8sccSBFwwBt3A" target="_blank" rel="noopener">Get directions <span>↗</span></a></article><article className="contact-card"><div className="contact-icon"><Phone /></div><h3>Call or WhatsApp</h3><p className="contact-number"><a href="tel:+6589973095">+65 8997 3095</a></p><a className="contact-action" href={WHATSAPP_URL} target="_blank" rel="noopener"><MessageCircle size={16} /> WhatsApp this number <span>↗</span></a><p className="contact-number second-number"><a href="tel:+6591069599">+65 9106 9599</a></p><a className="contact-action" href="https://wa.me/6591069599" target="_blank" rel="noopener"><MessageCircle size={16} /> WhatsApp this number <span>↗</span></a></article><article className="contact-card hours-card"><div className="contact-icon"><CalendarDays /></div><h3>Consultation Hours</h3><p className="hours-day">Monday - Saturday</p><p className="hours-time">11:00 AM - 8:00 PM</p><p className="hours-day">Sunday</p><p className="hours-time">11:00 AM - 6:00 PM</p><p className="hours-day closed-day">Public Holidays</p><p className="hours-closed">Closed</p></article></div><div className="contact-social"><a href={WHATSAPP_URL} aria-label="WhatsApp" target="_blank" rel="noopener"><MessageCircle size={28} /><span>WhatsApp</span></a><a href="https://facebook.com/your-page" aria-label="Facebook" target="_blank" rel="noopener">f<span>Facebook</span></a><a href="https://instagram.com/bellezavibes88" aria-label="Instagram" target="_blank" rel="noopener">◎<span>Instagram</span></a></div></section>
+        <section className="contact section" id="contact"><div className="section-kicker">CONNECT WITH US</div><h2>We would love to <em>hear from you.</em></h2><p className="contact-intro">Visit our salon at Midpoint Orchard, call us or send a WhatsApp message to enquire about our beauty services and appointments.</p><div className="contact-grid"><article className="contact-card"><div className="contact-icon"><MapPin /></div><h3>Visit Our Salon</h3><address>220 Orchard Road<br />#01-08 Midpoint Orchard<br />Singapore 238852</address><a className="contact-action" href="https://maps.app.goo.gl/3Ury8sccSBFwwBt3A" target="_blank" rel="noopener">Get directions <span>↗</span></a></article><article className="contact-card"><div className="contact-icon"><Phone /></div><h3>Call or WhatsApp</h3><p className="contact-number"><a href="tel:+6589973095">+65 8997 3095</a></p><a className="contact-action" href={WHATSAPP_URL} target="_blank" rel="noopener"><MessageCircle size={16} /> WhatsApp this number <span>↗</span></a><p className="contact-number second-number"><a href="tel:+6591069599">+65 9106 9599</a></p><a className="contact-action" href="https://wa.me/6591069599" target="_blank" rel="noopener"><MessageCircle size={16} /> WhatsApp this number <span>↗</span></a></article><article className="contact-card hours-card"><div className="contact-icon"><CalendarDays /></div><h3>Consultation Hours</h3><p className="hours-day">Monday - Saturday</p><p className="hours-time">11:00 AM - 8:00 PM</p><p className="hours-day">Sunday</p><p className="hours-time">11:00 AM - 6:00 PM</p><p className="hours-day closed-day">Public Holidays</p><p className="hours-closed">Closed</p></article></div><div className="contact-social"><a href={WHATSAPP_URL} aria-label="WhatsApp" target="_blank" rel="noopener"><SocialIcon network="whatsapp" /><span>WhatsApp</span></a><a href="https://facebook.com/your-page" aria-label="Facebook" target="_blank" rel="noopener"><SocialIcon network="facebook" /><span>Facebook</span></a><a href="https://instagram.com/bellezavibes88" aria-label="Instagram" target="_blank" rel="noopener"><SocialIcon network="instagram" /><span>Instagram</span></a></div></section>
       </main>
       {showSuccessOverlay && <div className="success-overlay" role="presentation" onClick={() => setShowSuccessOverlay(false)}><section className="success-dialog" role="alertdialog" aria-modal="true" aria-labelledby="success-title" aria-describedby="success-description" onClick={(event) => event.stopPropagation()}><span className="success-icon" aria-hidden="true">✓</span><h2 id="success-title">Appointment submitted successfully</h2><p id="success-description">Thank you. Your appointment request has been received.</p><button className="btn btn-gold" type="button" onClick={() => setShowSuccessOverlay(false)}>Close</button></section></div>}
       <footer><div className="footer-brand">Belleza Vibes <span>✧</span></div><p>THREADING · WAXING · FACIAL · HAIR</p><small>© {today.getFullYear()} Belleza Vibes Beauty Salon. All rights reserved.</small></footer>
