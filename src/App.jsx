@@ -71,6 +71,7 @@ function App() {
   const minMonth = useMemo(() => monthString(today), [today]);
   const maxMonth = useMemo(() => monthString(new Date(today.getFullYear(), today.getMonth() + 1, 1)), [today]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [whatsAppChatOpen, setWhatsAppChatOpen] = useState(true);
   const [selectedService, setSelectedService] = useState("");
   const [month, setMonth] = useState(minMonth);
   const [availability, setAvailability] = useState({});
@@ -157,6 +158,25 @@ function App() {
       </main>
       {showSuccessOverlay && <div className="success-overlay" role="presentation" onClick={() => setShowSuccessOverlay(false)}><section className="success-dialog" role="alertdialog" aria-modal="true" aria-labelledby="success-title" aria-describedby="success-description" onClick={(event) => event.stopPropagation()}><span className="success-icon" aria-hidden="true">✓</span><h2 id="success-title">Appointment submitted successfully</h2><p id="success-description">Thank you. Your appointment request has been received.</p><button className="btn btn-gold" type="button" onClick={() => setShowSuccessOverlay(false)}>Close</button></section></div>}
       <footer><div className="footer-brand">Belleza Vibes <span>✧</span></div><p>THREADING · WAXING · FACIAL · HAIR</p><small>© {today.getFullYear()} Belleza Vibes Beauty Salon. All rights reserved.</small></footer>
+      <aside className="whatsapp-widget" aria-label="WhatsApp chat">
+        {whatsAppChatOpen ? (
+          <section className="whatsapp-chat" aria-labelledby="whatsapp-chat-title">
+            <header className="whatsapp-chat-header">
+              <SocialIcon network="whatsapp" />
+              <div><h2 id="whatsapp-chat-title">Belleza Vibes</h2><p>Typically replies as soon as possible</p></div>
+              <button type="button" className="whatsapp-chat-close" aria-label="Close WhatsApp chat" onClick={() => setWhatsAppChatOpen(false)}>×</button>
+            </header>
+            <div className="whatsapp-chat-body">
+              <p className="whatsapp-chat-message">Hi there! Welcome to Belleza Vibes. How can we help you today?</p>
+              <a className="whatsapp-chat-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> Chat on WhatsApp</a>
+            </div>
+          </section>
+        ) : (
+          <button type="button" className="whatsapp-chat-launcher" aria-label="Open WhatsApp chat" onClick={() => setWhatsAppChatOpen(true)}>
+            <SocialIcon network="whatsapp" />
+          </button>
+        )}
+      </aside>
     </>
   );
 }
