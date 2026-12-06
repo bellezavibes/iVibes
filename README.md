@@ -11,3 +11,7 @@ build variables.
 For local Vite development, set `VITE_API_TARGET` to the backend origin and
 provide `AZURE_FUNCTION_KEY` and `APIM_SUBSCRIPTION_KEY` in the ignored `.env`
 file. The Vite development proxy forwards both headers.
+
+Offer names, currencies, prices, associated booking services, and promo text
+are configured in the `PRICING.offers` array in `config.js`. Each offer's
+booking link adds its promo to the appointment's Special requests field.
