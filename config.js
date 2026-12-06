@@ -10,7 +10,7 @@ const BELLEZA_CONFIG = {
       { name: "Refreshing Facial", currency: "S$", amount: 29, bookingService: "Facial Treatments", promoText: "S$ 29 offer" },
       { name: "Full leg Wax", currency: "S$", amount: 39, bookingService: "Waxing", promoText: "S$ 39 offer" },
       { name: "Hot Oil Head Massage", currency: "S$", amount: 38, bookingService: "Head Oil Massage", promoText: "S$ 38 offer" },
-      { name: "First Trial Facial", currency: "S$", amount: 39, bookingService: "Facial Treatments", promoText: "S$ 39 offer" },
+      { name: "First Trial Facial", currency: "S$", amount: 69, bookingService: "Facial Treatments", promoText: "S$ 69 offer" },
       { name: "Eyebrow Threading", currency: "S$", amount: 8, bookingService: "Eyebrow Threading", promoText: "S$ 8 offer" },
       { name: "Student discount", displayPrice: "10% off", promoText: "10% off" },
     ],
