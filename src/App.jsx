@@ -178,7 +178,7 @@ function App() {
             <div className="hero-actions"><a className="btn btn-gold" href="#booking">Book an appointment <span>↗</span></a><a className="text-link" href="#services">Explore our services</a></div>
           </div>
           <div className="hero-image">
-            <img src="/assets/belleza-vibes-salon.png?v=3" width="1028" height="644" alt="Belleza Vibes salon storefront and interior at Midpoint Orchard" />
+            <img src="/assets/belleza-vibes-salon.png?v=7" width="1561" height="1000" alt="Belleza Vibes salon storefront and interior at Midpoint Orchard" />
           </div>
         </section>
         <section className="services section" id="services"><div className="section-kicker">OUR BEAUTY SERVICES</div><h2>Thoughtful touches. <em>Beautiful results.</em></h2><p className="section-intro">Explore facial care, brow shaping, waxing and head oil massage. Choose what suits you, and we will make your visit personal and comfortable.</p><div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-image"><img src={`assets/${service.image}`} alt={service.title} /></div><div className="service-info"><small>{service.number} · {service.category}</small><h3>{service.title}</h3><p>{service.text}</p><a href="#booking" onClick={() => setSelectedService(service.title)}>Book {service.title === "Eyebrow Threading" ? "threading" : service.title.toLowerCase()} <b>↗</b></a></div></article>)}</div></section>
