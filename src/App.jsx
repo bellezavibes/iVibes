@@ -138,6 +138,22 @@ function App() {
 
   return (
     <>
+      <div className="holiday-snow" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, index) => <span key={index}>✦</span>)}
+      </div>
+      <div className="holiday-characters" aria-hidden="true">
+        <span className="holiday-santa holiday-santa-left">🎅</span>
+        <span className="holiday-bell holiday-bell-left">🔔</span>
+        <span className="holiday-bell holiday-bell-right">🔔</span>
+        <span className="holiday-santa holiday-santa-right">🎅</span>
+      </div>
+      <div className="holiday-banner" role="status">
+        <span aria-hidden="true">❄</span>
+        <strong>Merry Christmas</strong>
+        <i aria-hidden="true">•</i>
+        <strong>Happy New Year 2027</strong>
+        <span aria-hidden="true">❄</span>
+      </div>
       <header className="site-header" id="home">
         <a className="banner-link" href="#home" aria-label="Belleza Vibes home"><img className="brand-banner" src="assets/belleza-vibes-header.png" alt="Belleza Vibes - Threading, Waxing, Facial, Hair - Beauty Salon" /></a>
         <div className="nav-wrap">
@@ -156,15 +172,16 @@ function App() {
           </aside>
           <div className="hero-content">
             <p className="eyebrow">WELCOME TO BELLEZA VIBES · BEAUTY &amp; SELF-CARE</p>
+            <div className="holiday-hero-tag"><span>🎄</span><strong>SEASON OF GLOW</strong><span>2027</span><span aria-hidden="true">🔔</span></div>
             <h1>Beauty that feels<br /><em>beautifully you.</em></h1>
             <p>At Belleza Vibes in Midpoint Orchard, enjoy facial treatments, eyebrow threading, waxing and head oil massage in a warm, welcoming salon. We take time to understand your preferences, so every visit feels personal and leaves you feeling refreshed.</p>
             <div className="hero-actions"><a className="btn btn-gold" href="#booking">Book an appointment <span>↗</span></a><a className="text-link" href="#services">Explore our services</a></div>
           </div>
           <div className="hero-image">
-            <img src="/assets/belleza-vibes-salon.png?v=2" width="1028" height="644" alt="Belleza Vibes salon storefront and interior at Midpoint Orchard" />
+            <img src="/assets/belleza-vibes-salon.png?v=3" width="1028" height="644" alt="Belleza Vibes salon storefront and interior at Midpoint Orchard" />
           </div>
         </section>
-        <section className="services section" id="services"><div className="section-kicker">OUR BEAUTY SERVICES</div><h2>Thoughtful touches.<br /><em>Beautiful results.</em></h2><p className="section-intro">Explore facial care, brow shaping, waxing and head oil massage. Choose what suits you, and we will make your visit personal and comfortable.</p><div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-image"><img src={`assets/${service.image}`} alt={service.title} /></div><div className="service-info"><small>{service.number} · {service.category}</small><h3>{service.title}</h3><p>{service.text}</p><a href="#booking" onClick={() => setSelectedService(service.title)}>Book {service.title === "Eyebrow Threading" ? "threading" : service.title.toLowerCase()} <b>↗</b></a></div></article>)}</div></section>
+        <section className="services section" id="services"><div className="section-kicker">OUR BEAUTY SERVICES</div><h2>Thoughtful touches. <em>Beautiful results.</em></h2><p className="section-intro">Explore facial care, brow shaping, waxing and head oil massage. Choose what suits you, and we will make your visit personal and comfortable.</p><div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-image"><img src={`assets/${service.image}`} alt={service.title} /></div><div className="service-info"><small>{service.number} · {service.category}</small><h3>{service.title}</h3><p>{service.text}</p><a href="#booking" onClick={() => setSelectedService(service.title)}>Book {service.title === "Eyebrow Threading" ? "threading" : service.title.toLowerCase()} <b>↗</b></a></div></article>)}</div></section>
         <section className="booking section" id="booking"><div className="booking-intro"><div className="section-kicker">RESERVE YOUR TIME</div><h2>Your next beauty moment <em>starts here.</em></h2><p>Choose a service, select an available date and time, and send your appointment request. Available slots are loaded from our appointment API.</p><div className="api-note"><b>Two-month appointment calendar</b><span>Select an available date to see its time slots. A request is confirmed only after appointment submission is accepted.</span></div></div>
           <form className="booking-form" onSubmit={handleSubmit}><h3>Book an appointment</h3><p className="form-sub">Please complete the details below. Email is optional.</p><div className="fields"><label>Full name *<input name="name" required maxLength="100" placeholder="Your full name" /></label><label>Phone number *<input name="phone" required maxLength="30" type="tel" placeholder="+65" /></label><label>Email address <input name="email" type="email" maxLength="160" placeholder="Optional" /></label><label>Service *<select name="service" required value={selectedService} onChange={(event) => setSelectedService(event.target.value)}><option value="">Choose a service</option>{services.map((service) => <option key={service.title}>{service.title}</option>)}</select></label></div>
             <div className="calendar-heading"><div><label htmlFor="monthPicker">Available appointments</label><span>{availabilityStatus}</span></div><input type="month" id="monthPicker" min={minMonth} max={maxMonth} value={month} onChange={(event) => { setMonth(event.target.value); loadMonth(event.target.value); }} /></div>
